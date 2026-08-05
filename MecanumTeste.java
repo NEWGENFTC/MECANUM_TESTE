@@ -3,7 +3,8 @@ package org.firstinspires.ftc.teamcode;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.util.ElapsedTime;
-
+import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.DcMotor;
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.YawPitchRollAngles;
 
@@ -88,7 +89,21 @@ public class MecanumTeste extends LinearOpMode {
             hard.motorTE.setPower(poder[1]);
             hard.motorFD.setPower(poder[2]);
             hard.motorTD.setPower(poder[3]);
-            //if(gamepad1.a) {
+
+            DcMotorEx motor = (DcMotorEx) hardwareMap.get(DcMotor.class, "motorTE");
+
+// Para motor REV HD Hex + UltraPlanetary 125:1 (3x cartuchos 5:1 reais)
+            final double TICKS_PER_REV = 4007.326;
+
+// Retorna ticks por segundo
+            double ticksPerSecond = motor.getVelocity();
+
+// Converte ticks/s para RPM do eixo final
+            double rpm = (ticksPerSecond / TICKS_PER_REV) * 60.0;
+
+            telemetry.addData("Velocidade (RPM)", rpm);
+
+            // {
             //                }
             // Telemetria com os valores de cada roda
             telemetry.addData("Motor Esquerdo %.2f ", poder[0]);
@@ -97,8 +112,8 @@ public class MecanumTeste extends LinearOpMode {
             telemetry.addData("Motor DireitaTras %.2f ", poder[3]);
             telemetry.addData("Orientação %.2f ", Math.toDegrees(angle));
             telemetry.addData("Tempo passado ", runtime.toString());
-            telemetry.addData("O diaxo do código atualizou!!", runtime.toString()
-            );
+            telemetry.addData("O diaxo do código atualizou!!", runtime.toString());
+            telemetry.addData("--> RPM (Via DcMotorEx)", "%.2f RPM", rpm);
             telemetry.update();
         }
     }

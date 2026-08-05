@@ -49,7 +49,7 @@ public class HardwareClassTracao {
         motorTE.setDirection(DcMotorSimple.Direction.FORWARD);
         motorTD.setDirection(DcMotorSimple.Direction.REVERSE);
         motorFD.setDirection(DcMotorSimple.Direction.REVERSE);
-        motorFE.setDirection(DcMotorSimple.Direction.FORWARD);
+        motorFE.setDirection(DcMotorSimple.Direction.REVERSE);
 
 
     }
