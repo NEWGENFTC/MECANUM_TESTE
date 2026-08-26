@@ -14,20 +14,11 @@ public class HardwareClassTracao {
     DcMotor motorFD= null;
     DcMotor motorTE= null;
     DcMotor motorTD = null;
-    DcMotor motorCotovelo = null;
-    DcMotor motorOmbro = null;
-
-    public void setMotorCotovelo(double power) {
-        motorCotovelo.setPower(power);
-    }
-    public void setMotorOmbro(double power) {
-        motorOmbro.setPower(power);
-    }
 
     // Objeto da interface de giroscópio
 
 
-    // Métod o construtor da classe, usado para obter uma variável importante na inicialização
+    // Método construtor da classe, usado para obter uma variável importante na inicialização
     public HardwareClassTracao(OpMode opMode) {
         this.opMode = opMode;
     }
@@ -54,9 +45,6 @@ public class HardwareClassTracao {
         motorTE = opMode.hardwareMap.get(DcMotor.class, "motorTE");
         motorFD = opMode.hardwareMap.get(DcMotor.class, "motorFD");
         motorTD = opMode.hardwareMap.get(DcMotor.class, "motorTD");
-            motorCotovelo = opMode.hardwareMap.get(DcMotor.class, "motorCotovelo");
-        motorOmbro = opMode.hardwareMap.get(DcMotor.class, "motorOmbro");
-
 
         motorTE.setDirection(DcMotorSimple.Direction.FORWARD);
         motorTD.setDirection(DcMotorSimple.Direction.REVERSE);
